@@ -1,0 +1,9 @@
+{
+  "name": "q22",
+  "scripts": {
+    "test": "vitest run",
+    "test-a": "vitest run tests/a.validateVehicle.test.ts",
+    "test-b": "vitest run tests/b.processFleetInspection.test.ts",
+    "tsx": "tsx"
+  }
+}

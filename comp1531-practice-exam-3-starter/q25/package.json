@@ -1,0 +1,11 @@
+{
+  "name": "q25",
+  "type": "module",
+  "scripts": {
+    "tsx": "tsx",
+    "test": "vitest run",
+    "test-credit": "vitest run --coverage credit.test.ts",
+    "start": "tsx server.ts",
+    "test-server": "vitest run server.test.ts"
+  }
+}
