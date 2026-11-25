@@ -1,0 +1,10 @@
+{
+  "name": "q25",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test-loan": "vitest run loan.test.ts",
+    "test-server": "vitest run server.test.ts",
+    "start": "tsx server.ts"
+  }
+}

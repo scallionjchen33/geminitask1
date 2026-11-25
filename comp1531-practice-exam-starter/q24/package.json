@@ -1,0 +1,11 @@
+{
+  "name": "q24",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test-library": "vitest run library.test.ts",
+    "test-server": "vitest run server.test.ts",
+    "tsx": "tsx",
+    "start": "tsx server.ts"
+  }
+}
