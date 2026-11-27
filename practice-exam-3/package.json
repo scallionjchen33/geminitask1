@@ -1,0 +1,26 @@
+{
+  "name": "comp1531-practice-exam-3",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test-q21": "vitest run q21",
+    "test-q22": "vitest run q22",
+    "test-q23": "vitest run q23",
+    "test-q24": "vitest run q24",
+    "test-ticket": "vitest run q25/ticket.test.ts --coverage --coverage.include=q25/ticket.ts --coverage.reporter=text --coverage.reporter=html --coverage.reportsDirectory=q25/coverage",
+    "test-ticket-http": "vitest run q25/server.test.ts --coverage --coverage.include=q25/ticket.ts --coverage.include=q25/server.ts --coverage.reporter=text --coverage.reporter=html --coverage.reportsDirectory=q25/coverage-http",
+    "tsc": "tsc --noEmit",
+    "start-q24": "tsx q24/server.ts"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "express": "^5.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
