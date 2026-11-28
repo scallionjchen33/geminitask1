@@ -1,0 +1,10 @@
+{
+  "name": "q22",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run bank.test.ts",
+    "lint": "eslint bank.ts bank.test.ts interface.ts",
+    "tsc": "tsc --noEmit",
+    "tsx": "tsx"
+  }
+}
