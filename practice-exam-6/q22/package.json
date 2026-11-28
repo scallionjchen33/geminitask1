@@ -1,0 +1,10 @@
+{
+  "name": "q22",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run poll.test.ts",
+    "lint": "eslint poll.ts poll.test.ts interface.ts",
+    "tsc": "tsc --noEmit",
+    "tsx": "tsx"
+  }
+}
