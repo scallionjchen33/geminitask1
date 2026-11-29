@@ -1,0 +1,10 @@
+{
+  "name": "q22",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run schedule.test.ts",
+    "lint": "eslint schedule.ts schedule.test.ts interface.ts",
+    "tsc": "tsc --noEmit",
+    "tsx": "tsx"
+  }
+}
