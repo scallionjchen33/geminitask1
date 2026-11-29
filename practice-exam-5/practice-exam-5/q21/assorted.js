@@ -14,8 +14,7 @@
  * acronym('')                            // => ''
  */
 export function acronym(str) {
-  // TODO: complete me!
-  return null;
+  return str.split(' ').map(a => a.charAt(0).toUpperCase()).join('')
 }
 
 /**
@@ -31,8 +30,11 @@ export function acronym(str) {
  * countByLength([])                             // => {}
  */
 export function countByLength(words) {
-  // TODO: complete me!
-  return null;
+  const result = {};
+  for (const word of words) {
+    result[word.length] = (result[word.length] ?? 0) + 1;
+  }
+  return result;
 }
 
 /**
@@ -49,8 +51,11 @@ export function countByLength(words) {
  * minMax([])            // => undefined
  */
 export function minMax(nums) {
-  // TODO: complete me!
-  return null;
+  if (nums.length === 0) {
+    return undefined;
+  }
+  nums.sort((a,b) => a - b);
+  return {min: nums[0], max: nums[nums.length - 1]}
 }
 
 /**
@@ -69,6 +74,9 @@ export function minMax(nums) {
  * totalByCategory([])  // => {}
  */
 export function totalByCategory(items) {
-  // TODO: complete me!
-  return null;
+  const result = {};
+  for (const item of items) {
+    result[item.category] = (result[item.category] ?? 0) + item.price;
+  }
+  return result;
 }

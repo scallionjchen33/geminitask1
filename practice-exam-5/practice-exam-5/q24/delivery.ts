@@ -64,8 +64,18 @@ const orders: Order[] = [
  * @returns {ZoneCount}
  */
 export function deliveredPerZone(orders: Order[]): ZoneCount {
-  // TODO: complete me!
-  return { north: -1, south: -1, west: -1 };
+  let result: ZoneCount = {
+    north: 0,
+    south: 0,
+    west: 0,
+  }
+  for (const order of orders) {
+    if (order.status !== 'delivered') {
+      continue;
+    }
+    result[order.delivery.zone] += 1;
+  }
+  return result;
 }
 
 /**
@@ -77,6 +87,12 @@ export function deliveredPerZone(orders: Order[]): ZoneCount {
  * @returns {EarningsByDriver}
  */
 export function earningsByDriver(orders: Order[]): EarningsByDriver {
-  // TODO: complete me!
-  return {};
+  const result: EarningsByDriver = {};
+  for (const order of orders) {
+    if (order.status !== 'delivered') {
+      continue;
+    }
+    result[order.driver.name as string] = (result[order.driver.name as string] ?? 0) + ((5 + 1.5 * order.delivery.distanceKm) * (order.delivery.raining ? 1.2 : 1)) + (order.driver.vehicle === 'car' ? 2 : 0) + order.payment.tip;
+  }
+  return result;
 }

@@ -2,7 +2,7 @@ import express, { json, Request, Response } from 'express';
 import cors from 'cors';
 import morgan from 'morgan';
 import config from './config.json' with { type: 'json' };
-import { clear } from './playlists.ts';
+import { clear, playlistCreate, playlistGet, playlistList, songAdd, songRemove } from './playlists.ts';
 
 ///////////////////////////////////////////////////////////////////////////////
 // Constants and Express Application Middleware
@@ -30,6 +30,86 @@ app.delete('/clear', (req: Request, res: Response) => {
 //  - path params and query params arrive as strings
 //  - INVALID_USER maps to 401, NOT_OWNER maps to 403, every other error maps to 400
 //  - Express matches routes in the order they are defined
+
+
+app.post('/playlist/create', (req:  Request, res: Response) => {
+  const userId = req.headers.userid as string;
+  const {name, isPublic} = req.body;
+  const result = playlistCreate(userId, name, isPublic);
+  if ('error' in result) {
+    if (result.error === 'INVALID_USER') {
+      return res.status(401).json(result);
+    }
+    return res.status(400).json(result);
+  }
+  return res.json(result);
+});
+
+app.get('/playlist/list', (req:  Request, res: Response) => {
+  const userId = req.headers.userid as string;
+  const owner = req.query.owner as string;
+  const isPublic = req.query.public as string;
+  if (isPublic !== undefined && isPublic !== 'true' && isPublic !== 'false') {
+    return res.status(400).json({error: 'INVALID_PUBLIC', message:'1'})
+  }
+  const result = playlistList(userId, owner, isPublic);
+  if ('error' in result) {
+    return res.status(400).json(result);
+  }
+  return res.json(result);
+});
+
+app.get('/playlist/:playlistId', (req:  Request, res: Response) => {
+  const userId = req.headers.userid as string;
+  const playlistId = Number(req.params.playlistId);
+  const result = playlistGet(userId, playlistId);
+  if ('error' in result) {
+    if (result.error === "INVALID_USER") {
+      return res.status(401).json(result);
+    } 
+    if (result.error === "NOT_OWNER") {
+      return res.status(403).json(result);
+    } 
+    return res.status(400).json(result);
+  }
+  return res.json(result);
+});
+
+app.post('/playlist/:playlistId/song/add', (req:  Request, res: Response) => {
+  const userId = req.headers.userid as string;
+  const playlistId = Number(req.params.playlistId);
+  const {title, artist, durationSec} = req.body;
+  const result = songAdd(userId, playlistId, title, artist, durationSec);
+  if ('error' in result) {
+    if (result.error === "INVALID_USER") {
+      return res.status(401).json(result);
+    } 
+    if (result.error === "NOT_OWNER") {
+      return res.status(403).json(result);
+    } 
+    return res.status(400).json(result);
+  }
+  return res.json(result);
+});
+
+app.delete('/playlist/:playlistId/song/:songId', (req:  Request, res: Response) => {
+  const userId = req.headers.userid as string;
+  const playlistId = Number(req.params.playlistId);
+  const songId = Number(req.params.songId);
+  const result = songRemove(userId, playlistId, songId);
+  if ('error' in result) {
+    if (result.error === "INVALID_USER") {
+      return res.status(401).json(result);
+    } 
+    if (result.error === "NOT_OWNER") {
+      return res.status(403).json(result);
+    } 
+    return res.status(400).json(result);
+  }
+  return res.json(result);
+});
+
+
 
 // ========================================================================= //
 // YOUR ROUTES SHOULD BE DEFINED ABOVE THIS DIVIDER

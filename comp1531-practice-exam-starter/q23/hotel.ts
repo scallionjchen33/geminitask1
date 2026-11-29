@@ -38,9 +38,61 @@ export interface RevenueByTier {
 }
 
 export function totalOccupantsByRoomType(bookings: ResortBooking[]): GuestCountByRoom {
-  return { standard: -1, deluxe: -1, suite: -1 };
+  let result =  { standard: 0, deluxe: 0, suite: 0 };
+  for (const booking of bookings) {
+    if (!booking.confirmed) {
+      continue;
+    }
+    const roomtype = booking.stay.roomType.toLowerCase();
+    if (roomtype === "standard" || roomtype === "deluxe" || roomtype === "suite") {
+      result[roomtype] += booking.occupants.adults + booking.occupants.children;
+    }
+  }
+  return result;
 }
 
 export function totalRevenueByGuestTier(bookings: ResortBooking[]): RevenueByTier {
-  return { basic: -1, silver: -1, gold: -1 };
+  let result = {basic: 0, silver: 0, gold: 0};
+  for (const booking of bookings) {
+    if (!booking.confirmed) {
+      continue;
+    }
+    const tier = booking.guest.tier.toLowerCase();
+    if (tier === 'basic' || tier === 'silver' || tier === 'gold') {
+      let roomrate = 0;
+      switch (booking.stay.roomType) {
+        case "Standard":
+          roomrate = 150;
+          break;
+        case "Deluxe":
+          roomrate = 250;
+          break;
+        case "Suite":
+          roomrate = 400;
+          break;
+      }
+      result[tier] += roomrate * booking.stay.nights;
+      if (booking.addons.breakfast) {
+        result[tier] += ( booking.occupants.adults + booking.occupants.children) * 25;
+      }
+      if (booking.addons.spaPackage) {
+        result[tier] += 100;
+      }
+      for (const exc of booking.addons.excursions) {
+        switch (exc) {
+          case "Hiking":
+            result[tier] += 40;
+            break;
+          case "Snorkeling":
+            result[tier] += 80;
+            break;
+          case "Safari":
+            result[tier] += 150;
+            break;
+        }
+      }
+      result[tier] += booking.addons.charityDonation;
+    }
+  }
+  return result;
 }

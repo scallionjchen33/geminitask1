@@ -11,6 +11,14 @@ export interface Approval {
  * Returns one Approval per profile, in the same order.
  */
 export function processMembers(members: MemberProfile[]): Approval[] {
-  // TODO
-  return [];
+  let result: Approval[] = [];
+  for (const member of members) {
+    try {
+      let res = validateMember(member);
+      result.push({memberId: member.memberId as string, approved: true, reason: res})
+    } catch (error) {
+      result.push({memberId: member.memberId ?? null, approved: false, reason: error as string})
+    }
+  }
+  return result;
 }

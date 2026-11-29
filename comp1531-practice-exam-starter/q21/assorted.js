@@ -9,9 +9,18 @@
  * isPalindrome("race a car"); // => false
  */
 export function isPalindrome(str) {
-  // TODO: complete me
-  return null;
+  str = str.toLowerCase()
+  let regex = /^[a-z0-9]+$/i;
+  let alphanum = [...str].filter(a => regex.test(a));
+  let half = Math.floor(alphanum.length / 2);
+  const firsthalf = alphanum.slice(0, half);
+  const lasthalf = alphanum.slice(half + 1);
+  if (firsthalf.join('') === lasthalf.reverse().join('')) {
+    return true;
+  };
+  return false; 
 }
+
 
 /**
  * Truncates a string to at most `maxWords` words.
@@ -24,8 +33,22 @@ export function isPalindrome(str) {
  * truncateWords("Hello world", 5); // => "Hello world"
  */
 export function truncateWords(str, maxWords) {
-  // TODO: complete me
-  return null;
+  let result = '';
+  let count = 0;
+  for (const a of str) {
+    if (a === ' ') {
+      count++;
+    }
+    if (count === maxWords) {
+      break;
+    }
+    result += a;
+  }
+  if (count < maxWords) {
+    return str;
+  }
+  result += '...';
+  return result;
 }
 
 /**
@@ -37,6 +60,15 @@ export function truncateWords(str, maxWords) {
  * findDuplicates([1, 2, 3]); // => []
  */
 export function findDuplicates(nums) {
-  // TODO: complete me
-  return null;
+  const asc = nums.sort((a, b) => a - b);
+  const seen = new Set();
+  const dupes = new Set();
+  for (const num of asc) {
+    if (seen.has(num)) {
+      dupes.add(num);
+    } else {
+      seen.add(num);
+    }
+  }
+  return [...dupes];
 }

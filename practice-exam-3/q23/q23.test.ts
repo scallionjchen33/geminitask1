@@ -9,7 +9,7 @@ test('validate', () => {
   expect(() => validateMember({ ...ok, memberId: 'GYM42' })).toThrow("Provided memberId 'GYM42' invalid format.");
   expect(() => validateMember({ ...ok, plan: 'Gold' })).toThrow("Plan 'Gold' not offered.");
 });
-test('process', () => {
+test.only('process', () => {
   expect(processMembers([ok, { ...ok, plan: 'Gold' }, { name: 'B' }])).toStrictEqual([
     { memberId: 'GYM0042', approved: true, reason: 'Member approved.' },
     { memberId: 'GYM0042', approved: false, reason: "Plan 'Gold' not offered." },

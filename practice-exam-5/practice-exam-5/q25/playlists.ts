@@ -95,8 +95,22 @@ export function playlistList(
 export function playlistGet(
   userId: string | undefined, playlistId: number
 ): { playlistId: number; name: string; owner: string; isPublic: boolean; songs: Song[]; totalDurationSec: number } | ErrorObject {
-  // TODO: complete me!
-  return err('NOT_IMPLEMENTED', 'TODO');
+  const playlist = playlists.find(a => a.playlistId === playlistId);
+  if (!playlist) {
+    return {error: 'INVALID_PLAYLIST_ID', message: '1'};
+  }
+  if (!playlist?.isPublic && playlist?.owner !== userId) {
+    return {error: 'NOT_OWNER', message: '1'};
+  }
+  
+  return {
+    playlistId: playlist.playlistId,
+    name: playlist.name,
+    owner: playlist.owner,
+    isPublic: playlist.isPublic,
+    songs: playlist.songs,
+    totalDurationSec: playlist.songs.reduce((a, c) => a + c.durationSec, 0),
+  }
 }
 
 /**
@@ -105,20 +119,52 @@ export function playlistGet(
 export function songAdd(
   userId: string | undefined, playlistId: number, title: string, artist: string, durationSec: number
 ): { songId: number } | ErrorObject {
-  // TODO: complete me!
-  return err('NOT_IMPLEMENTED', 'TODO');
+  if (!userId) {
+    return {error: 'INVALID_USER', message:'1'};
+  }
+  const playlist = playlists.find(a => a.playlistId === playlistId);
+  if (!playlist) {
+    return {error: 'INVALID_PLAYLIST_ID', message: '1'};
+  }
+  if (playlist?.owner !== userId) {
+    return {error: 'NOT_OWNER', message: '1'};
+  }
+  if (!title) {
+    return {error: 'INVALID_TITLE', message: '1'};
+  }
+  if (!artist) {
+    return {error: 'INVALID_ARTIST', message: '1'};
+  }
+  if (!Number.isInteger(durationSec) || (durationSec < 1 || durationSec > 1200)) {
+    return {error: 'INVALID_DURATION', message: '1'};
+  }
+  playlist.songs.push({songId: playlist.nextSongId, title: title, artist: artist, durationSec: durationSec});
+  playlist.nextSongId++;
+  return { songId: playlist.nextSongId - 1 };
 }
-
-/**
+/*
  * Remove a song from a playlist (owner only).
  */
 export function songRemove(
   userId: string | undefined, playlistId: number, songId: number
 ): Record<string, never> | ErrorObject {
-  // TODO: complete me!
-  return err('NOT_IMPLEMENTED', 'TODO');
+  if (!userId) {
+    return {error: 'INVALID_USER', message:'1'};
+  }
+  const playlist = playlists.find(a => a.playlistId === playlistId);
+  if (!playlist) {
+    return {error: 'INVALID_PLAYLIST_ID', message: '1'};
+  }
+  if (playlist?.owner !== userId) {
+    return {error: 'NOT_OWNER', message: '1'};
+  }
+  if (!Number.isInteger(songId) || !playlist.songs.find(a => a.songId === songId)) {
+    return {error: 'INVALID_SONG_ID', message: '1'};
+  }
+  playlist.songs.splice(playlist.songs.indexOf(playlist.songs.find(a => a.songId === songId) as Song), 1)
+  return {};
 }
-
+//INVALID_USER, INVALID_PLAYLIST_ID, NOT_OWNER, INVALID_SONG_ID.
 export function clear() {
   playlists.length = 0;
   nextPlaylistId = 1;
