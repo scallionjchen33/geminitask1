@@ -1,0 +1,10 @@
+{
+  "name": "q22",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run recipe.test.ts",
+    "lint": "eslint recipe.ts recipe.test.ts interface.ts",
+    "tsc": "tsc --noEmit",
+    "tsx": "tsx"
+  }
+}
