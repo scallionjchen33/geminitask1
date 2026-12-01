@@ -1,0 +1,12 @@
+{
+  "name": "q26",
+  "type": "module",
+  "scripts": {
+    "tsx": "tsx",
+    "test-temp": "vitest run --coverage temp.test.ts",
+    "start": "tsx server.ts",
+    "start-coverage": "c8 --reporter=text --reporter=lcov tsx server.ts",
+    "test-server": "vitest run server.test.ts",
+    "dev": "tsx watch --clear-screen=false --include 'config.json' server.ts"
+  }
+}
