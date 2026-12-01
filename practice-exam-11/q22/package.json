@@ -1,0 +1,10 @@
+{
+  "name": "q22",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run shapes.test.ts",
+    "lint": "eslint shapes.ts shapes.test.ts interface.ts",
+    "tsc": "tsc --noEmit",
+    "tsx": "tsx"
+  }
+}
