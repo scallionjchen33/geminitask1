@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test q21/*.test.js q22/*.test.js q23/*.test.js q24/*.test.js"
+  }
+}
