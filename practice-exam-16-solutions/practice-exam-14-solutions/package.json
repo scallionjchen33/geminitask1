@@ -1,0 +1,28 @@
+{
+  "name": "practice-exam-14",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p q22 && tsc --noEmit -p q23 && tsc --noEmit -p q24 && tsc --noEmit -p q25 && tsc --noEmit -p q26",
+    "lint": "eslint q22",
+    "server25": "tsx q25/server.ts",
+    "server26": "tsx q26/server.ts",
+    "test-parking": "vitest run q26/parking.test.ts --coverage --coverage.include=q26/parking.ts --coverage.reporter=text",
+    "test-q25": "vitest run q25/server.test.ts"
+  },
+  "dependencies": { "express": "^4.21.0" },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^3.0.0",
+    "c8": "^10.0.0",
+    "eslint": "^9.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "~5.9.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.0.0"
+  }
+}
